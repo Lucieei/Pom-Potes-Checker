@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pom’Potes - Tous les goûts</title>
+    <link rel="shortcut icon" href="assets/img/pompote.jpg" type="image/x-icon">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="assets/responsive/responsive_style.css" />
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="active">Tous <span id="count-tous">0</span></a><br><br>
+    <a href="views/goutes.html">Goûtés<span id="count-goutes">0</span></a><br><br>
+    <a href="views/non-goutes.html" aria-current="page">Non goutés<span id="count-non-goutes">0</span></a><br><br>
+    <button id="modeToggle" class="toggle-mode-btn" aria-label="Changer mode jour/nuit">
+      🌙 Nuit
+    </button>
+
+
+  </nav>
+
+  <section class="search-section">
+    <label for="searchInput">Rechercher :</label>
+    <input type="text" id="searchInput" placeholder="Rechercher un goût..." />
+  </section><br>
+
+  <section class="sort-section">
+    <label for="sortSelect">Trier par :</label>
+      <select id="sortSelect" name="sortSelect">
+        <option value="alphabet">Ordre alphabétique</option>
+        <option value="note-desc">Note décroissante</option>
+        <option value="note-asc">Note croissante</option>
+      </select>
+
+  </section>
+
+  <main>
+    <div class="container" id="tasteList"></div>
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

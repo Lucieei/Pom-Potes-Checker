@@ -1,0 +1,365 @@
+/* Reset de base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f9fafd;
+  color: #2c3e50;
+  padding: 30px;
+  line-height: 1.6; /* un peu plus confortable */
+  letter-spacing: 0.02em; /* légère ouverture */
+}
+
+/* Mode Nuit : déclenché quand <body> a la classe .dark-mode */
+body.dark-mode {
+  background: #121212;
+  color: #e0e0e0;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+body.dark-mode #tasteList {
+  /* Conserver le flex */
+}
+
+body.dark-mode .taste-item {
+  background: #1e1e1e;
+  box-shadow: 0 4px 8px rgba(255 255 255 / 0.1);
+  color: #eee;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode .taste-item:hover {
+  box-shadow: 0 8px 24px rgba(39, 174, 96, 0.5);
+}
+
+body.dark-mode .taste-item > label {
+  color: #a8d5a3;
+  transition: color 0.3s ease;
+}
+
+body.dark-mode .taste-item > input[type="checkbox"]:checked + label {
+  color: #2ecc71;
+}
+
+body.dark-mode .rating {
+  color: #f1c40f; /* or doux même en nuit */
+}
+
+body.dark-mode nav {
+  color: #ccc;
+}
+
+body.dark-mode nav a {
+  color: #ccc;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+body.dark-mode nav a:hover,
+body.dark-mode nav a.active {
+  background-color: #2ecc71;
+  color: #121212;
+  box-shadow: 0 4px 12px rgba(46, 204, 113, 0.6);
+}
+
+body.dark-mode nav span {
+  color: #eee;
+}
+
+body.dark-mode #sortSelect {
+  background-color: #333;
+  color: #eee;
+  border-color: #555;
+}
+
+body.dark-mode #sortSelect:focus {
+  border-color: #2ecc71;
+  box-shadow: 0 0 8px rgba(46, 204, 113, 0.7);
+}
+
+body.dark-mode #searchInput {
+  background-color: #222;
+  color: #eee;
+  border-color: #555;
+}
+
+body.dark-mode #searchInput::placeholder {
+  color: #888;
+}
+
+body.dark-mode #searchInput:focus {
+  border-color: #2ecc71;
+  box-shadow: 0 0 8px rgba(46, 204, 113, 0.7);
+}
+
+body.dark-mode #hamburger {
+  color: #eee;
+}
+
+body.dark-mode #nav-links {
+  /* inchangé */
+}
+
+.toggle-mode-btn {
+  background-color: #27ae60;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+}
+
+.toggle-mode-btn:hover {
+  background-color: #2ecc71;
+  transform: translateY(-2px);
+}
+
+.toggle-mode-btn:focus {
+  outline: 3px solid #2ecc71;
+  outline-offset: 2px;
+}
+
+/* Mode nuit : inversion des couleurs du bouton */
+body.dark-mode .toggle-mode-btn {
+  background-color: #2ecc71;
+  color: #121212;
+  box-shadow: 0 4px 12px rgba(46, 204, 113, 0.5);
+}
+
+body.dark-mode .toggle-mode-btn:hover {
+  background-color: #27ae60;
+}
+
+
+/* Conteneur des cartes */
+#tasteList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  max-width: 960px;
+  margin: 0 auto;
+  margin-top: 20px; /* espace au-dessus */
+}
+
+/* Carte simple */
+.taste-item {
+  width: 220px;
+  height: 170px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(44, 62, 80, 0.1);
+  cursor: default;
+  text-align: center;
+}
+
+.taste-item label {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+  display: block;
+}
+
+/* Wrapper des étoiles avec hauteur fixe */
+.rating {
+  height: 36px;
+  min-height: 36px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  font-size: 1.6rem;
+  color: #f1c40f;
+  user-select: none;
+  font-family: Arial, 'Segoe UI Symbol', 'Noto Color Emoji', 'Apple Color Emoji', sans-serif;
+}
+
+/* Optionnel : forcer un espace même si pas d’étoiles (ex : compote non goûtée) */
+.taste-item:not(:has(.rating))::after {
+  content: "";
+  display: block;
+  height: 36px;
+}
+
+
+.taste-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(39, 174, 96, 0.25); /* glow vert doux */
+}
+
+/* Checkbox + label alignés */
+.taste-item > input[type="checkbox"] {
+  transform: scale(1.2);
+  cursor: pointer;
+  margin-right: 10px;
+  accent-color: #27ae60; /* joli vert */
+}
+
+.taste-item > label {
+  font-weight: 600;
+  font-size: 1.1rem;
+  cursor: pointer;
+  user-select: none;
+  display: inline-block;
+  color: #34495e;
+  transition: color 0.3s ease;
+  letter-spacing: 0.01em;
+}
+
+.taste-item > input[type="checkbox"]:checked + label {
+  color: #27ae60;
+}
+
+/* Wrapper checkbox + label en ligne */
+.taste-item > input[type="checkbox"],
+.taste-item > label {
+  vertical-align: middle;
+}
+
+/* Note par étoiles */
+.rating {
+  display: flex;
+  gap: 6px;
+  font-size: 1.6rem;
+  color: #f1c40f; /* or doux */
+  user-select: none;
+  font-family: Arial, 'Segoe UI Symbol', 'Noto Color Emoji', 'Apple Color Emoji', sans-serif;
+  height: 36px;
+  align-items: center;
+  transition: color 0.3s ease;
+}
+
+.rating span {
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.rating span:hover,
+.rating span:hover ~ span {
+  color: #d4ac0d; /* or un peu plus foncé au hover */
+}
+
+/* Nav compteur simple */
+nav {
+  margin-bottom: 25px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #34495e;
+  letter-spacing: 0.02em;
+}
+
+nav a {
+  color: #34495e;
+  text-decoration: none;
+  margin: 0 16px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 0 transparent;
+}
+
+nav a:hover,
+nav a.active {
+  background-color: #27ae60;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(39, 174, 96, 0.4);
+}
+
+nav span {
+  font-weight: 600;
+  margin-left: 6px;
+  color: #000;
+  transition: color 0.3s ease;
+}
+
+nav a.active span {
+  color: #fff;
+}
+
+/* Focus visible pour l'accessibilité */
+nav a:focus-visible {
+  outline: 3px solid #27ae60;
+  outline-offset: 2px;
+}
+
+/* Select tri simple */
+#sortSelect {
+  padding: 6px 12px;
+  font-size: 1rem;
+  border: 1px solid #b0bec5;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: #fff;
+  color: #34495e;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+#sortSelect:focus {
+  outline: none;
+  border-color: #27ae60;
+  box-shadow: 0 0 8px rgba(39, 174, 96, 0.4);
+}
+
+/* Style pour la barre de recherche */
+.search-section {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#searchInput {
+  width: 80%;
+  max-width: 400px;
+  padding: 10px 15px;
+  font-size: 1rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  border: 2px solid #b0bec5;
+  border-radius: 8px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  outline: none;
+  background-color: #fff;
+  color: #2c3e50;
+}
+
+#searchInput::placeholder {
+  color: #95a5a6;
+  font-style: italic;
+}
+
+#searchInput:focus {
+  border-color: #27ae60;
+  box-shadow: 0 0 8px rgba(39, 174, 96, 0.5);
+}
+/* Cacher le bouton hamburger sur grands écrans */
+#hamburger {
+  display: none;
+  font-size: 1.8rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #34495e;
+}
+
+/* Conteneur nav par défaut visible */
+#nav-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+

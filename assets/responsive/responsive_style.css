@@ -1,0 +1,149 @@
+/* Responsive */
+
+/* --- Très petits écrans --- */
+@media (max-width: 480px) {
+  body {
+    padding: 20px 15px;
+  }
+
+  #tasteList {
+    gap: 12px;
+    max-width: 100%;
+  }
+
+  .taste-item {
+    flex: 1 1 100%;
+    max-width: 100%;
+    height: auto; /* hauteur auto pour s’adapter au contenu */
+    padding: 15px;
+  }
+
+  #searchInput {
+    width: 100%;
+    max-width: 100%;
+    font-size: 1rem;
+  }
+
+  #sortSelect {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 12px;
+  }
+
+  nav {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Hamburger visible */
+  #hamburger {
+    display: block;
+  }
+
+  /* Nav caché par défaut sur mobile */
+  #nav-links {
+    max-height: 0;
+    flex-direction: column;
+    width: 100%;
+    background: #fff;
+    box-shadow: 0 4px 8px rgba(44, 62, 80, 0.1);
+    border-radius: 8px;
+    position: fixed;
+    top: 60px;
+    right: 20px;
+    padding: 15px;
+    z-index: 1000;
+  }
+
+  #nav-links.active {
+    max-height: 300px; /* hauteur suffisante pour montrer tous les liens */
+    overflow-y: auto;
+  }
+
+  nav a {
+    padding: 10px 16px;
+    font-size: 1.1rem;
+  }
+}
+
+/* --- Petits à moyens écrans --- */
+@media (min-width: 481px) and (max-width: 767px) {
+  body {
+    padding: 25px 20px;
+  }
+
+  #tasteList {
+    max-width: 100%;
+    gap: 16px;
+  }
+
+  .taste-item {
+    flex: 1 1 45%;
+    max-width: 45%;
+    height: 170px;
+    padding: 18px;
+  }
+
+  #searchInput {
+    max-width: 320px;
+  }
+
+  #sortSelect {
+    max-width: 320px;
+    margin-top: 0;
+  }
+
+  nav {
+    gap: 14px;
+  }
+}
+
+/* --- Moyens à grands écrans --- */
+@media (min-width: 768px) {
+  body {
+    padding: 30px 40px;
+  }
+
+  #tasteList {
+    max-width: 960px;
+  }
+
+  .taste-item {
+    flex: 1 1 220px;
+    max-width: 220px;
+  }
+
+  #searchInput {
+    max-width: 400px;
+  }
+
+  #sortSelect {
+    max-width: 200px;
+  }
+
+  nav {
+    gap: 16px;
+  }
+}
+
+#hamburger {
+  display: none;
+  /* styles pour le bouton hamburger */
+}
+
+/* Sur petits écrans */
+@media (max-width: 480px) {
+  #hamburger {
+    display: block;
+  }
+
+  #nav-links {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  #nav-links.active {
+    max-height: 300px; /* ou auto */
+  }
+}
